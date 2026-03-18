@@ -1,0 +1,142 @@
+/* ================================
+   Combine Header and Tabs into One Row
+   ================================ */
+
+/* Make header taller to accommodate both */
+.md-header {
+  background-color: #0f766e !important;
+  color: white !important;
+  box-shadow: none !important;
+  height: auto !important;
+  min-height: 3.5rem;
+}
+
+/* Position tabs absolutely within the header */
+.md-tabs {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 3.5rem !important;
+  background-color: transparent !important;
+  border: none !important;
+  pointer-events: none;
+}
+
+.md-tabs__list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Align to the right */
+  height: 3.5rem;
+  margin-left: auto;
+  margin-right: 1rem; /* Space from right edge */
+  gap: 2rem;
+  pointer-events: auto;
+}
+
+.md-tabs__item {
+  height: 3.5rem !important;
+  display: flex;
+  align-items: center;
+}
+
+.md-tabs__link {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 400;
+  padding: 0 0.5rem !important;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  opacity: 1 !important;
+  border-bottom: 2px solid transparent;
+}
+
+.md-tabs__link--active {
+  color: white !important;
+  font-weight: 500;
+  border-bottom: 2px solid white !important;
+}
+
+.md-tabs__link:hover {
+  color: white !important;
+  opacity: 1 !important;
+}
+
+/* Header styling */
+.md-header__inner {
+  height: 3.5rem;
+}
+
+.md-header__title {
+  color: white !important;
+  font-weight: 500;
+}
+
+/* ================================
+   Remove Unwanted Elements
+   ================================ */
+
+/* Search */
+.md-search {
+  display: none !important;
+}
+
+/* Repo icon */
+.md-header__source {
+  display: none !important;
+}
+
+/* Right-side TOC */
+.md-sidebar--secondary {
+  display: none !important;
+}
+
+/* ================================
+   Content Spacing
+   ================================ */
+
+.md-main__inner {
+  margin-top: 0 !important;
+}
+
+.md-content {
+  max-width: 900px;
+  padding-top: 1rem !important;
+}
+
+.md-content h1:first-of-type {
+  margin-top: 0.75rem !important;
+}
+
+/* ================================
+   Responsive Design
+   ================================ */
+
+@media screen and (max-width: 768px) {
+  /* Stack on mobile */
+  .md-header {
+    height: auto !important;
+  }
+  
+  .md-tabs {
+    position: static !important;
+    height: auto !important;
+    margin-top: 0.5rem;
+  }
+  
+  .md-tabs__list {
+    justify-content: flex-start;
+    padding: 0 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .md-tabs__item {
+    height: auto !important;
+  }
+}
+
+/* Ensure content TOC (right sidebar) is visible */
+.md-sidebar--secondary {
+  display: block !important;
+}
